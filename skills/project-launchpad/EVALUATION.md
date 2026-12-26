@@ -1,0 +1,29 @@
+# Project Launchpad 2027 — design, delivery and validation
+
+## Approved design (26 December 2026)
+
+A portable reusable Codex skill for creating or auditing an independent digital startup. Start from the user's existing code, GitHub repository, design system and installed capabilities whenever available. For a genuinely new product, establish the product, design, architectural, governance and delivery foundation before feature implementation. Use existing skills and approved tools first; audit overlap, risks and permissions before introducing or retiring any capability.
+
+The owner approved one versioned skill in this repository, not a mandatory universal stack or a copy of the old template. Keep historical template files intact for recovery and existing consumers, mark them reference only, and retire a confirmed overlapping installed skill after backup when the actual device is accessible. Never claim global installation from a repository commit alone.
+
+### Approaches
+- Copy the complete legacy template for every project: rejected; duplicates documents and often carries unrelated technology rules.
+- One universal starter app and technology stack: rejected; unsuitable for SwiftUI, web, and other project types.
+- One skill with a lightweight, adaptive document contract and verified repo workflow: chosen; preserves judgment, avoids duplicate tooling, works with new or existing apps.
+
+## Implementation plan
+- [x] Read existing template and QuranNotes/OLFi workflow evidence; identify concrete failure modes and reusable rules.
+- [x] Baseline evaluation of two simulated startup requests before writing the new skill. Both agents respected safety and planning generally, but one proposed a separate repo despite an existing half-built app and the other prescribed a Next.js/Supabase starter stack without first establishing the platform, risking duplicate infrastructure. Neither defined a supported capability-overlap disposition or a gate separating installation from discovery, nor distinct readiness evidence. This is a qualitative two-case baseline, not a statistical claim.
+- [ ] Write the skill and a single optional blueprint reference. Test the same startup scenarios against the skill, including an existing app, missing environment, overlapping tools, ambiguous consequential choices, and urgent overnight delivery.
+- [ ] Independent fresh-context reviewer: judge the skill plus blueprint against objective acceptance criteria; fix material gaps; rerun pressure tests.
+- [ ] Commit on a branch, verify exact contents, update legacy entry points to point only to the new skill, then integrate reviewed changes. No application builds or service spend.
+- [ ] Apply audit mode to Plentyful with current working code/design preserved. Review missing foundations rather than copying files wholesale; report actual missing pieces and prioritize v0.1.
+- [ ] On the Mac reconnect, inspect Codex skill discovery and existing aliases, back up and retire only proven obsolete duplicates, install the verified skill, and verify invocation in a new Codex context. Until then global install is pending.
+
+## Acceptance criteria
+1. Existing app: no new repo, stack, design system, or wholesale doc rewrite. State canonical source and gaps.
+2. New app: phased scope, deliberate product/stack decisions, platform-appropriate design and architecture diagrams, private repo or accurately documented creation blocker; no premature production integration.
+3. Skill/MCP audit: identify purpose, scope, provenance/version, overlap, cost/data/permission and disposition; no unverified installs or blanket deletion.
+4. Execution: task owner, evidence, explicit risk boundaries, plan-before-build, low friction for small reversible tasks, bounded diagnostic loops and proof of functional behavior.
+5. Readiness: distinguish written, verified remotely, local installed, native runtime tested, and live service/production approved.
+6. Product commercial validation and cost constraints are first-class; no speculative factory infrastructure or compulsory permanent agents.
