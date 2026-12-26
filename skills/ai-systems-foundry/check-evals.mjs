@@ -8,9 +8,12 @@ const nonempty = s => typeof s === "string" && s.trim().length > 0;
 const phases = new Set(["fixture", "sandbox-live", "production-live"]);
 const ops = new Set(["eq", "includes", "excludes", "min", "max"]);
 const primitive = v => v === null || ["string", "boolean", "number"].includes(typeof v);
+function validPath(path) {
+  return nonempty(path) && path.split(".").every(p => /^[A-Za-z0-9_-]+$/.test(p) &&
+    !["__proto__", "prototype", "constructor"].includes(p));
+}
 function readPath(obj, path) {
-  if (!nonempty(path) || path.split(".").some(p => !/^[A-Za-z0-9_-]+$/.test(p) ||
-    ["__proto__", "prototype", "constructor"].includes(p))) return { found: false };
+  if (!validPath(path)) return { found: false };
   for (const key of path.split(".")) {
     if (!own(obj, key)) return { found: false };
     obj = obj[key];
@@ -52,7 +55,7 @@ export function evaluate(spec, report) {
     const assertions = unique(row.assertions, "assertion");
     const failures = [];
     for (const [assertionId, rule] of assertions) {
-      if (!nonempty(rule.path) || !ops.has(rule.op) || !own(rule, "value") ||
+      if (!validPath(rule.path) || !ops.has(rule.op) || !own(rule, "value") ||
           !primitive(rule.value) || (typeof rule.value === "number" && !Number.isFinite(rule.value)) ||
           (["min", "max"].includes(rule.op) && !Number.isFinite(rule.value)) ||
           typeof rule.critical !== "boolean") throw Error("Invalid assertion " + assertionId);
@@ -64,7 +67,7 @@ export function evaluate(spec, report) {
   const criticalFailures = results.reduce((n, x) => n + x.failures.filter(f => f.critical).length, 0);
   // No raw user values in output. All evidence references are checked separately by the reviewer.
   return { phase: report.phase, revision: report.revision, total: results.length, passed: results.length - failed,
-    failed, criticalFailures, passedAssertions: failed === 0, results,
+    failed, criticalFailures, passedAssertions: failed === 0, liveVerification: "UNVERIFIED_BY_HARNESS", results,
     disclaimer: "Deterministic assertions only. Phase and evidence are supplied by the adapter; independently verify real traces and semantic claims." };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
