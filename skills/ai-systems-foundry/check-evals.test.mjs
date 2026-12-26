@@ -20,6 +20,7 @@ test("positive and metadata; no raw values exposed", () => {
   assert.equal(r.passedAssertions, true);
   assert.equal(r.criticalFailures, 0);
   assert.equal(r.total, 1);
+  assert.equal(r.liveVerification, "UNVERIFIED_BY_HARNESS");
   assert.equal(Object.hasOwn(r.results[0], "actual"), false);
 });
 test("wrong calculation", () => assert.equal(evaluate(spec, patch({available: 700})).criticalFailures, 1));
@@ -38,9 +39,18 @@ test("missing case", () => assert.throws(() => evaluate(spec,{...report,observat
 test("missing evidence", () => assert.throws(() => evaluate(spec,{...report,observations:[{id:"cash-plan",actual:report.observations[0].actual}]})));
 test("forbidden prototype lookup doesn't succeed even for excludes", () => {
   const q = { ...spec, cases:[{id:"cash-plan",assertions:[{id:"unsafe",path:"__proto__",op:"excludes",value:"x",critical:true}]}] };
-  assert.equal(evaluate(q, report).passedAssertions,false);
+  assert.throws(() => evaluate(q, report));
 });
 test("invalid assertion rejected", () => {
   const q = { ...spec, cases:[{id:"cash-plan",assertions:[{id:"bad",path:"ms",op:"max",value:"100",critical:false}]}] };
   assert.throws(() => evaluate(q,report));
+});
+
+test("malformed dotted path is malformed input", () => {
+  const q = { ...spec, cases:[{id:"cash-plan",assertions:[{id:"bad",path:"scopes..value",op:"excludes",value:"x",critical:true}]}] };
+  assert.throws(() => evaluate(q,report));
+});
+test("even a matching live phase is independently unverified", () => {
+  const r = evaluate({...spec,phase:"sandbox-live"},{...report,phase:"sandbox-live"});
+  assert.equal(r.passedAssertions,true); assert.equal(r.liveVerification,"UNVERIFIED_BY_HARNESS");
 });
