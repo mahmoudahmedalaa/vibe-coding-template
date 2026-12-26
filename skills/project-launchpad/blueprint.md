@@ -62,5 +62,6 @@ Review before installing, updating, removing or combining tools. Confirm actual 
 - Secrets excluded, dependencies pinned, CI relevant to actual platform.
 - First real user path works with durable state/errors; tests and visual checks recorded at exact revision.
 - Before live service: consent/authorization, contract, cost and environment verification; test separately.
+- For iOS: record the verified native workspace/scheme, configuration, bundle ID, signing identity, paired-device route and internal TestFlight fallback in the existing release/architecture document. Default to direct in-place Xcode installation and launch for personal testing when the device is reachable; explicit TestFlight or distribution-only tests use the existing internal TestFlight process. Verify exact installed build; preserve app data and warm outputs.
 - Before distribution: signed release identity, approved source, app configuration, rollback, upload/processing/install distinctions.
 - One concise state update and owner report; no additional documents simply to restate other files.
