@@ -58,6 +58,7 @@ Review before installing, updating, removing or combining tools. Confirm actual 
 ## Minimal verification & delivery checklist
 - Product, no-go constraints, design and architecture decisions recorded.
 - Existing repo or new private remote verified; dirty changes protected. Feature branch with scoped commits.
+- Dedicated Codex project/workspace, checkout remote/root and named lead conversation linked and verified (or explicit pending device/capability blocker); preserve existing lead history rather than duplicating it.
 - Secrets excluded, dependencies pinned, CI relevant to actual platform.
 - First real user path works with durable state/errors; tests and visual checks recorded at exact revision.
 - Before live service: consent/authorization, contract, cost and environment verification; test separately.
