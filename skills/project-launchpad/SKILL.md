@@ -1,6 +1,6 @@
 ---
 name: project-launchpad
-description: Use when starting a new digital product, bootstrapping a repository or coding workspace, auditing an existing project foundation, selecting an app architecture or design system before delivery, or evaluating overlapping agent skills, MCP integrations, and tooling for a project.
+description: Use when starting a new digital product, bootstrapping a repository or coding workspace, auditing an existing project foundation, selecting an app architecture or design system before delivery, or evaluating overlapping agent skills, MCP integrations, and tooling for a project, or establishing or following the personal iOS build-delivery workflow.
 ---
 
 # Project Launchpad
@@ -75,7 +75,7 @@ When bootstrapping, record the approved constraints before creating product code
 
 ### iOS personal testing and distribution
 
-When Mahmoud asks for a new version, build, or update to try on his iPhone, execution means **deliver the actual candidate to his phone**, not merely compile or upload an archive. At project setup, record the approved native workspace/project, scheme, build configuration, bundle ID, signing team, paired device and existing internal TestFlight group in the project's canonical release/architecture documentation; never store secrets or invent identifiers. Read existing project-specific delivery instructions and reconcile older archive-first guidance with this route.
+When Mahmoud asks for a new version, build, or update to try on his iPhone, execution means **deliver the actual candidate to his phone**, not merely compile or upload an archive. At project setup, record the approved native workspace/project, scheme, build configuration, bundle ID, signing team, paired device and existing internal TestFlight group in the project's canonical release/architecture documentation; never store secrets or invent identifiers. Put a short binding rule in the project's AGENTS.md pointing to its canonical delivery instructions, so every future version request follows the same route without needing to re-run Launchpad. Read existing project-specific delivery instructions and reconcile older archive-first guidance with this route.
 
 | Observable request or condition | Required route |
 |---|---|
