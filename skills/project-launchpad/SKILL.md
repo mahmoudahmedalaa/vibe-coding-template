@@ -16,6 +16,8 @@ One independent startup, one coherent operating system. Establish the smallest u
 | Owner asks to install/compare a skill, MCP or dependency | Capability review: inventory and compare first; no project rewrite |
 | Owner asks for a small fix in a mature project | Use its current plan and rules; do not bootstrap again |
 
+If the first product or platform is genuinely undecided and the owner is unavailable, stop before creating a product repository or platform-specific scaffold. Do independent research, legacy/inventory review and a provisional decision brief; do not create seven placeholder documents. Resume at the pending consequential choice.
+
 Identify the actual selected workspace, repository, branch, baseline commit, existing dirty changes, remote, app/preview/backend boundaries, current stage, approved design, existing docs and tests. Search connected repositories if workspace access is absent. If the computer is offline, do independently verifiable remote work and name local steps pending access. Do not invent a checkout, skill inventory, test, architecture or integration.
 
 ## 1. Product and consequential decisions first
@@ -46,7 +48,7 @@ Keep a short capability registry in the existing architecture or decision docume
 
 ## 3. Establish the canonical project foundation
 
-Read [blueprint.md](blueprint.md) for the compact document contract and examples. Reuse existing equivalents and link to them; consolidate genuinely duplicate references instead of copying the whole legacy template. Target five to seven living documents, not a quota. No empty placeholder files or directories solely to match a template. Keep decisions canonical and cross-link, never maintain multiple competing specifications.
+Read [blueprint.md](blueprint.md) for the compact document contract and examples. Reuse existing equivalents and link to them; consolidate genuinely duplicate references instead of copying the whole legacy template. Target five to seven living documents, not a quota. No empty placeholder files or directories solely to match a template. Keep decisions canonical and cross-link, never maintain multiple competing specifications. When migrating legacy AGENTS.md or rules, map retained, moved and superseded instructions; preserve their original version and a restore route. Make the new entry point explicitly canonical, and mark legacy documents reference-only (not mandatory instructions).
 
 The full foundation must cover:
 1. Product and user-journey requirements including core screens/actions, onboarding/re-entry, failure/empty states and measurable validation.
@@ -73,7 +75,7 @@ Run the relevant cheap deterministic checks first; expensive simulation/native/d
 
 Validate with the first real user before broad growth: first completed journey, repeated use, actual willingness to pay, reliability, cost to serve. Set a stop/adjust criterion before expansion. Add a reusable lesson only after an actual failure or material decision; cite why and what verifies the fix. Prefer removal of complexity over adding more automation and permanent agents.
 
-**Return** a compact status: canonical repo and commit/PR; approved foundation links; unresolved decisions; current/next slice; checks that ran and their results; access/installation pending; concrete blocker requiring owner action. When the owner is away, preserve and continue authorized reversible work rather than sending unnecessary questions.
+**Return** a compact status using verified stages (planned, scaffolded, verified, installed, live; report each separately): canonical repo and commit/PR; approved foundation links; unresolved decisions; current/next slice; checks that ran and their results; access/installation pending; concrete blocker requiring owner action. When the owner is away, preserve and continue authorized reversible work rather than sending unnecessary questions.
 
 ### Traps
 - A repo already exists: don't initialize another one or switch stacks.
