@@ -1,6 +1,6 @@
 ---
 name: project-launchpad
-description: Use when starting a new digital product, bootstrapping a repository or coding workspace, auditing an existing project foundation, selecting an app architecture or design system before delivery, or evaluating overlapping agent skills, MCP integrations, and tooling for a project.
+description: Use when starting a new digital product, bootstrapping a repository or coding workspace, auditing an existing project foundation, selecting an app architecture or design system before delivery, or evaluating overlapping agent skills, MCP integrations, and tooling for a project, or establishing or following the personal iOS build-delivery workflow.
 ---
 
 # Project Launchpad
@@ -72,6 +72,21 @@ When bootstrapping, record the approved constraints before creating product code
 - **Verification:** Exists → Substantive → Wired → Functional. A passing compiler or synthetic fixture is not proof of a user journey, live integration, install or deployment. Validate financial/data invariants independently where relevant; test the real entry path plus error, offline, stale data, cross-account isolation, cancellation, reopen and recovery. Visual work needs rendered comparison, accessibility and device testing appropriate to the target. Separate simulation, unsigned archive, signed build, upload, processing, availability, tested installed device.
 - **Debug loop:** reproduce, capture actual error, one hypothesis and discriminating test, record results and eliminated causes. After 2–3 attempts at an unchanged failure, change hypothesis or request one fresh review; stop unsupported retries. Keep successful/ongoing builds and caches intact. Continue safe independent work while blocked; ask only for real authorization or missing facts.
 - **Release:** fail closed on missing/invalid environment and secrets; no private data in repo, CI or public previews. Test actual production configuration without printing keys. Remove/gate mocks and debug toggles. Confirm version/source, backup, revert path and consent before any release, migration or paid service. External communications, sensitive access, payments and deployment follow owner permissions.
+
+### iOS personal testing and distribution
+
+When Mahmoud asks for a new version, build, or update to try on his iPhone, execution means **deliver the actual candidate to his phone**, not merely compile or upload an archive. At project setup, record the approved native workspace/project, scheme, build configuration, bundle ID, signing team, paired device and existing internal TestFlight group in the project's canonical release/architecture documentation; never store secrets or invent identifiers. Put a short binding rule in the project's AGENTS.md pointing to its canonical delivery instructions, so every future version request follows the same route without needing to re-run Launchpad. Read existing project-specific delivery instructions and reconcile older archive-first guidance with this route.
+
+| Observable request or condition | Required route |
+|---|---|
+| Routine personal test; authorized iPhone paired/reachable via USB or trusted Wi-Fi | Direct signed native Xcode build and Run on the selected physical iPhone (or the project's verified equivalent using `xcodebuild` and `xcrun devicectl`). Use incremental outputs. Install in place and verify app identity/version and launch, without deleting user data. No archive, TestFlight upload or email waiting. |
+| Explicit TestFlight request, testing actual distribution/StoreKit or another TestFlight-specific behavior | Use the established local archive/export/upload flow, assign the exact build to the existing approved internal tester group, then verify processing and availability. Do not substitute a development-signed build for distribution validation. |
+| Phone unreachable but owner requests a personal build and a signed internal TestFlight route is available and authorized | Use that existing internal TestFlight route as the fallback; no duplicate invitations or email/manual archive handoff. If computer/signing or authorization is unavailable, prepare safe work and report the blocker. |
+| App Store release, external testers, or wider distribution | Separate owner authorization; a request to test personally is not public release approval. |
+
+Before installation, verify the real device, correct repo/branch/revision, scheme/configuration, signing identity, app bundle, build number and required environment; protect any existing app data/entitlements. If signature/bundle conflict prevents an in-place update, stop rather than uninstalling/resetting the app. Confirm app launches independently of a development server when a standalone test build is needed. Ask only for indispensable device unlock/trust/Developer Mode or signing approval. Do not repeat healthy builds, clear warm caches, change build tooling, or start cloud/EAS alternatives by habit. Preserve successful artifacts and use the fastest verified route. Record device install/launch evidence for the exact version; if only uploading, say uploaded or available in TestFlight, never installed. Use Apple’s [physical-device workflow](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices), [device CLI](https://developer.apple.com/documentation/xcode/interacting-with-devices-using-the-command-line) and [TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) when needed.
+
+This is the default for every iOS project; non-iOS projects use their established equivalent. Existing release safeguards still apply. Do not ask Mahmoud to choose a route each time the observable conditions decide it.
 
 ## 5. Review and report
 
